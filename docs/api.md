@@ -1,6 +1,6 @@
-# API-kontrakt — https://drinksapi.nvisby.com/api/v1
+# API-contract — https://drinksapi.nvisby.com/api/v1
 
-| Metode | URL | Access | Request body | Response | US |
+| Method | URL | Access | Request body | Response | US |
 |---|---|---|---|---|---|
 | POST | /auth/register | – | {username, email, password} | {user:{id, username, email, role}} | 1 |
 | POST | /auth/login | – | {username, password} | {token, user:{id, username, email, role}} | 1, 8 |
