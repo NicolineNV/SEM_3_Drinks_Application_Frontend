@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Drinks - vanilla JS practice</title>
+        <style>
+            button[aria-current] {font-weight: bold; }
+        </style>
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <h1>All Cocktails</h1>
+        <p id="status">Loading...</p>
+
+        <label for="family-filter">Family</label>
+        <select id="family-filter">
+            <option value="">All families</option>
+        </select>
+
+        <ul id="cocktail-list"></ul>
+
+        <section id ="cocktail-details" hidden></section>
+    </body>
+</html>
