@@ -1,0 +1,35 @@
+:root {
+  /* Colors - from mockups */
+  --color-bg: #f2ebdf;
+  --color-surface: #faf6ef;
+  --color-card: #ffffff;
+  --color-border: #e6dccb;
+  --color-ink: #2a2118;
+  --color-muted: #6e604f;
+  --color-label: #8f5e22;
+  --color-gold: #c48c45;
+  --color-gold-light: #dba957;
+
+  /* Fonts */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+
+  /* Dimensions */
+  --page-width: 1360px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
