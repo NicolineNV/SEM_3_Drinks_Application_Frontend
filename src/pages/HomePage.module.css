@@ -15,15 +15,6 @@
   gap: 24px;
 }
 
-.eyebrow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-label);
-}
-
 .title {
   margin: 0;
   font-family: var(--font-serif);

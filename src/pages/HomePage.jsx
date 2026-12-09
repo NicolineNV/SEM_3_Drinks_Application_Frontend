@@ -6,7 +6,7 @@ function HomePage() {
   return (
     <main className={styles.hero}>
       <div className={styles.text}>
-        <p className={styles.eyebrow}>Your personal cocktail book</p>
+        <p className="eyebrow">Your personal cocktail book</p>
         <h1 className={styles.title}>
           Find, save and rediscover your best drinks
         </h1>

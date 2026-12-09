@@ -4,11 +4,11 @@ function GlassIcon({ shape, color = "var(--color-gold)", size = 72 }) {
       width={size}
       height={size}
       viewBox="0 0 64 72"
-      fil="none"
-      storke="currentColor"
+      fill="none"
+      stroke="currentColor"
       strokeWidth="3"
-      storkeLinejoin="round"
-      style={{ solor: color }}
+      strokeLinejoin="round"
+      style={{ color: color }}
       aria-hidden="true"
     >
       {shape === "highball" && (
@@ -37,6 +37,13 @@ function GlassIcon({ shape, color = "var(--color-gold)", size = 72 }) {
         <>
           <path d="M20 8h24v16L32 40 20 24z" />
           <path d="M32 40v28" />
+        </>
+      )}
+
+      {shape === "rocks" && (
+        <>
+          <path d="M14 22h36l-4 40H18z" />
+          <circle cx="32" cy="40" r="7" />
         </>
       )}
     </svg>

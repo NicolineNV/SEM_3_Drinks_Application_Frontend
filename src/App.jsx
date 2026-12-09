@@ -1,11 +1,12 @@
 import Header from "./components/Header";
-import HomePage from "./pages/HomePage";
+import RecipePage from "./pages/RecipePage";
+import { sampleCocktail } from "./data/sampleCocktail";
 
 function App() {
   return (
     <>
       <Header />
-      <HomePage />
+      <RecipePage cocktail={sampleCocktail} />
     </>
   );
 }
