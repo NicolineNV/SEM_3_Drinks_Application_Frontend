@@ -8,7 +8,7 @@ export const sampleCocktail = {
     "Shake juice of lemon, powdered sugar, blended whiskey, " +
     "and egg white with cracked ice and strain into a whiskey sour glass. " +
     "Add the slice of lemon, top with the cherry, and serve.",
-  cocktailFamily: "Ordinary Drink",
+  cocktailFamily: "Mixed Drinks",
   spirit: "Whiskey",
   liqueur: null,
   mixer: null,

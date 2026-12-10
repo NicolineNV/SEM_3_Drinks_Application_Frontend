@@ -22,17 +22,12 @@ export function parseMeasures(description) {
 }
 
 const GLASS_BY_FAMILY = {
-  Beer: "highball",
-  Cocktail: "martini",
-  "Coffee / Tea": "highball",
-  "Homemade Liqueur": "martini",
-  Mocktails: "flute",
-  "Ordinary Drink": "rocks",
-  "Other / Unknown": "rocks",
-  "Punch / Party Drink": "flute",
-  Shake: "flute",
-  Shot: "rocks",
-  "Soft Drink": "highball",
+  "Alcohol-Free": "flute",
+  Cocktails: "martini",
+  "Coffee & Dessert Drinks": "flute",
+  "Mixed Drinks": "highball",
+  "Party & Punch": "highball",
+  Shots: "rocks",
 };
 
 export function glassForFamily(family) {
