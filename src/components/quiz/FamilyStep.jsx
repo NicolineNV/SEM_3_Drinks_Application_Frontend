@@ -1,6 +1,7 @@
+import ChoiceCard from "./ChoiceCard";
 import GlassIcon from "../GlassIcon";
 import { glassForFamily } from "../../utils/cocktail";
-import styles from "./FamilyStep.module.css";
+import styles from "./QuizStep.module.css";
 
 function FamilyStep({ families, selectedId, onSelect }) {
   return (
@@ -10,23 +11,16 @@ function FamilyStep({ families, selectedId, onSelect }) {
       </h1>
 
       <div className={styles.grid}>
-        {families.map((family) => {
-          const isSelected = family.id === selectedId;
-
-          return (
-            <button
-              key={family.id}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => onSelect(family.id)}
-              className={`${styles.card} ${isSelected ? styles.selected : ""}`}
-            >
-              <GlassIcon shape={glassForFamily(family.name)} size={56} />
-              <span className={styles.name}>{family.name}</span>
-              <span className={styles.description}>{family.description}</span>
-            </button>
-          );
-        })}
+        {families.map((family) => (
+          <ChoiceCard
+            key={family.id}
+            icon={<GlassIcon shape={glassForFamily(family.name)} size={56} />}
+            title={family.name}
+            description={family.description}
+            selected={family.id === selectedId}
+            onClick={() => onSelect(family.id)}
+          />
+        ))}
       </div>
     </>
   );

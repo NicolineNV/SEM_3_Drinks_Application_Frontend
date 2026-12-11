@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
-import { getFamilies, getFlavorTags, getSpirits } from "../api/apiFacade";
+import {
+  getFamilies,
+  getFlavorTags,
+  getSpirits,
+  postQuiz,
+} from "../api/apiFacade";
 import Button from "../components/Button";
 import FamilyStep from "../components/quiz/FamilyStep";
+import SpiritStep from "../components/quiz/SpiritStep";
+import TasteStep from "../components/quiz/TasteStep";
+import ResultPage from "./ResultPage";
 import styles from "./QuizPage.module.css";
 
 const STEPS = ["family", "taste", "spirit"];
@@ -15,6 +23,9 @@ function QuizPage() {
   });
   const [options, setOptions] = useState(null);
   const [error, setError] = useState(null);
+  const [result, setResult] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
   useEffect(() => {
     let ignore = false;
@@ -28,6 +39,12 @@ function QuizPage() {
         ]);
         if (!ignore) {
           setOptions({ families, spirits, flavorTags });
+          setAnswers((previous) => ({
+            ...previous,
+            tasteAnswers: Object.fromEntries(
+              flavorTags.map((tag) => [tag.id, 3]),
+            ),
+          }));
         }
       } catch (err) {
         if (!ignore) {
@@ -45,6 +62,35 @@ function QuizPage() {
 
   function updateAnswers(changes) {
     setAnswers((previous) => ({ ...previous, ...changes }));
+  }
+
+  function updateTaste(tagId, value) {
+    setAnswers((previous) => ({
+      ...previous,
+      tasteAnswers: { ...previous.tasteAnswers, [tagId]: value },
+    }));
+  }
+
+  async function handleSubmit() {
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const cocktail = await postQuiz(answers);
+      setResult(cocktail);
+    } catch (err) {
+      setSubmitError(
+        err.status === 404
+          ? "No drink matched your answers. Try another spirit or family."
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  if (result) {
+    return <ResultPage cocktail={result} />;
   }
 
   if (error) {
@@ -81,8 +127,28 @@ function QuizPage() {
           onSelect={(id) => updateAnswers({ cocktailFamilyId: id })}
         />
       )}
-      {step === "taste" && <p>Taste question coming later</p>}
-      {step === "spirit" && <p>Spirit question coming later</p>}
+
+      {step === "taste" && (
+        <TasteStep
+          flavorTags={options.flavorTags}
+          values={answers.tasteAnswers}
+          onCharge={updateTaste}
+        />
+      )}
+
+      {step === "spirit" && (
+        <SpiritStep
+          spirits={options.spirits}
+          selectedId={answers.spiritId}
+          onSelect={(id) => updateAnswers({ spiritId: id })}
+        />
+      )}
+
+      {submitError && (
+        <p role="alert" className={styles.error}>
+          {submitError}
+        </p>
+      )}
 
       <div className={styles.progress} aria-hidden="true">
         {STEPS.map((name, index) => {
@@ -101,12 +167,19 @@ function QuizPage() {
         >
           ← Back
         </Button>
-        <Button
-          onClick={() => setStepIndex(stepIndex + 1)}
-          disabled={!canContinue || isLast}
-        >
-          Next →
-        </Button>
+
+        {isLast ? (
+          <Button onClick={handleSubmit} disabled={isSubmitting}>
+            {isSubmitting ? "Finding your drink..." : "Find my drink →"}
+          </Button>
+        ) : (
+          <Button
+            onClick={() => setStepIndex(stepIndex + 1)}
+            disabled={!canContinue}
+          >
+            Next →
+          </Button>
+        )}
       </div>
     </main>
   );

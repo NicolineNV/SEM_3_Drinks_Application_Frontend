@@ -32,3 +32,9 @@
   justify-content: space-between;
   margin-top: 16px;
 }
+
+.error {
+  margin: 16px 0 0;
+  color: #8f2f24;
+  font-weight: 500;
+}

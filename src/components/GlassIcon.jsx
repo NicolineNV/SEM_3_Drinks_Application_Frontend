@@ -46,6 +46,13 @@ function GlassIcon({ shape, color = "var(--color-gold)", size = 72 }) {
           <circle cx="32" cy="40" r="7" />
         </>
       )}
+
+      {shape === "bottle" && (
+        <>
+          <path d="M27 4h10v1216 8v44H21V2416-8z" />
+          <path d="M21 40h22" />
+        </>
+      )}
     </svg>
   );
 }
