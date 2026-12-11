@@ -6,6 +6,7 @@ function Button({
   href,
   onClick,
   type = "button",
+  disabled = false,
 }) {
   const className = `${styles.button} ${styles[variant]}`;
 
@@ -18,7 +19,12 @@ function Button({
   }
 
   return (
-    <button type={type} onClick={onClick} className={className}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={className}
+    >
       {children}
     </button>
   );
