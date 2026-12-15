@@ -71,6 +71,11 @@ function QuizPage() {
     }));
   }
 
+  function restart() {
+    setResult(null);
+    setStepIndex(0);
+  }
+
   async function handleSubmit() {
     setIsSubmitting(true);
     setSubmitError(null);
@@ -90,7 +95,7 @@ function QuizPage() {
   }
 
   if (result) {
-    return <ResultPage cocktail={result} />;
+    return <ResultPage cocktail={result} onRestart={restart} />;
   }
 
   if (error) {

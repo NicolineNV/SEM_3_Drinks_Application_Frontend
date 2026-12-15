@@ -1,21 +1,26 @@
+import { Link, NavLink } from "react-router";
 import styles from "./Header.module.css";
 import Button from "./Button";
+
+function navClass({ isActive }) {
+  return isActive ? `${styles.link} ${styles.active}` : styles.link;
+}
 
 function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <a href="/" className={styles.logo}>
+        <Link to="/" className={styles.logo}>
           Drinks
-        </a>
+        </Link>
 
         <nav aria-label="Main menu" className={styles.nav}>
-          <a href="/" className={styles.link}>
+          <NavLink to="/" end className={navClass}>
             Home
-          </a>
-          <a href="/library" className={styles.link}>
-            Library
-          </a>
+          </NavLink>
+          <NavLink to="/quiz" className={navClass}>
+            Find a drink
+          </NavLink>
         </nav>
 
         <Button href="/quiz">Find my drink →</Button>

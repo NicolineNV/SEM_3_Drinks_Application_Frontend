@@ -4,7 +4,7 @@ import Tag from "../components/Tag";
 import { getIngredients, glassForFamily } from "../utils/cocktail";
 import styles from "./ResultPage.module.css";
 
-function ResultPage({ cocktail }) {
+function ResultPage({ cocktail, onRestart }) {
   const tags = getIngredients(cocktail);
 
   return (
@@ -29,7 +29,7 @@ function ResultPage({ cocktail }) {
             <Button href={`/drinks/${cocktail.id}`}>
               See the full recipe →
             </Button>
-            <Button href="/quiz" variant="secondary">
+            <Button variant="secondary" onClick={onRestart}>
               Try again
             </Button>
           </div>

@@ -34,6 +34,13 @@
   text-decoration: none;
 }
 
+.active {
+  color: var(--color-ink);
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--color-gold);
+}
+
 .link:hover {
   color: var(--color-ink);
 }

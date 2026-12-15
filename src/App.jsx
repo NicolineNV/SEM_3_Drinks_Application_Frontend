@@ -1,12 +1,20 @@
-import Header from "./components/Header";
+import { Route, Routes } from "react-router";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
 import QuizPage from "./pages/QuizPage";
+import RecipePage from "./pages/RecipePage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   return (
-    <>
-      <Header />
-      <QuizPage />
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="quiz" element={<QuizPage />} />
+        <Route path="drinks/:id" element={<RecipePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 

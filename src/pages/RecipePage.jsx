@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import { getCocktail } from "../api/apiFacade";
+
 import Button from "../components/Button";
 import GlassIcon from "../components/GlassIcon";
 import IngredientList from "../components/IngredientList";
@@ -10,7 +14,56 @@ import {
 
 import styles from "./RecipePage.module.css";
 
-function RecipePage({ cocktail }) {
+function RecipePage() {
+  const { id } = useParams();
+  const [cocktail, setCocktail] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadCocktail() {
+      try {
+        const data = await getCocktail(id);
+        if (!ignore) {
+          setCocktail(data);
+          setError(null);
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(
+            err.status === 404
+              ? "We couldn't find that drink."
+              : "Something went wrong.",
+          );
+        }
+      }
+    }
+
+    loadCocktail();
+
+    return () => {
+      ignore = true;
+    };
+  }, [id]);
+
+  if (error) {
+    return (
+      <main className={styles.message}>
+        <p>{error}</p>
+        <Button href="/quiz">Take the quiz</Button>
+      </main>
+    );
+  }
+
+  if (!cocktail) {
+    return (
+      <main className={styles.message}>
+        <p>Loading...</p>
+      </main>
+    );
+  }
+
   const ingredients = parseMeasures(cocktail.description);
   const steps = splitInstructions(cocktail.instructions);
 

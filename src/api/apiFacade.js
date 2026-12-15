@@ -29,3 +29,7 @@ export function getSpirits() {
 export function getFlavorTags() {
   return fetchJson("/flavor-tags");
 }
+
+export function getCocktail(id) {
+  return fetchJson(`/cocktails/${id}`);
+}
