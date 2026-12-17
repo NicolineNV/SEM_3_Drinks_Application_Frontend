@@ -41,6 +41,17 @@
   border-bottom: 3px solid var(--color-gold);
 }
 
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.username {
+  font-weight: 600;
+}
+
 .link:hover {
   color: var(--color-ink);
 }

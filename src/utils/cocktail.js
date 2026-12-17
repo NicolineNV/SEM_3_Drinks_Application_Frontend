@@ -11,6 +11,7 @@ export function splitInstructions(text) {
   return text
     .split(".")
     .map((step) => step.trim())
+    .map((step) => step.replace(/^step\s*\d+\s*/i, ""))
     .filter(Boolean);
 }
 

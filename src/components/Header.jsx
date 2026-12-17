@@ -1,4 +1,5 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import styles from "./Header.module.css";
 import Button from "./Button";
 
@@ -7,6 +8,14 @@ function navClass({ isActive }) {
 }
 
 function Header() {
+  const { user, isLoggedIn, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/");
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -23,7 +32,21 @@ function Header() {
           </NavLink>
         </nav>
 
-        <Button href="/quiz">Find my drink →</Button>
+        <div className={styles.account}>
+          {isLoggedIn ? (
+            <>
+              <span className={styles.username}>{user.username}</span>
+              <Button variant="text" onClick={handleLogout}>
+                Log out
+              </Button>
+            </>
+          ) : (
+            <NavLink to="/login" className={navClass}>
+              Log in
+            </NavLink>
+          )}
+          <Button href="/quiz">Find my drink →</Button>
+        </div>
       </div>
     </header>
   );

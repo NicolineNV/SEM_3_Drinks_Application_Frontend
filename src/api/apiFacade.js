@@ -1,11 +1,60 @@
 const API_URL = "https://drinksapi.nvisby.com/api/v1";
 
+const TOKEN_KEY = "token";
+const USER_KEY = "user";
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function saveAuth({ token, user }) {
+  localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
+export function getSavedUser() {
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY));
+  } catch {
+    return null;
+  }
+}
+
+export function clearAuth() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+}
+
 async function fetchJson(path, options = {}) {
-  const response = await fetch(`${API_URL}${path}`, options);
+  const headers = { ...options.headers };
+
+  const token = getToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  if (options.body) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const response = await fetch(`${API_URL}${path}`, { ...options, headers });
+
   if (!response.ok) {
-    const error = new Error(`HTTP ${response.status}`);
+    let message = `HTTP ${response.status}`;
+    try {
+      const body = await response.json();
+      if (body?.message) {
+        message = body.message;
+      }
+    } catch {
+      // Response had no JSON-body
+    }
+    const error = new Error(message);
     error.status = response.status;
     throw error;
+  }
+
+  if (response.status === 204) {
+    return null;
   }
   return response.json();
 }
@@ -13,7 +62,6 @@ async function fetchJson(path, options = {}) {
 export function postQuiz(answers) {
   return fetchJson("/quiz", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(answers),
   });
 }
@@ -32,4 +80,18 @@ export function getFlavorTags() {
 
 export function getCocktail(id) {
   return fetchJson(`/cocktails/${id}`);
+}
+
+export function login(username, password) {
+  return fetchJson("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+}
+
+export function register(username, email, password) {
+  return fetchJson("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({ username, email, password }),
+  });
 }
