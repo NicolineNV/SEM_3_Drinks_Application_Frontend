@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { login } from "../api/apiFacade";
 import Button from "../components/Button";
 import TextField from "../components/TextField";
@@ -13,6 +13,9 @@ function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { loginUser } = useAuth();
   const navigate = useNavigate();
+
+  const location = useLocation();
+  const redirectTo = location.state?.form?.pathname ?? "/";
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -38,7 +41,7 @@ function LoginPage() {
     try {
       const data = await login(form.username.trim(), form.password);
       loginUser(data);
-      navigate("/");
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setServerError(
         err.status === 401

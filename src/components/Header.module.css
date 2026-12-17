@@ -48,10 +48,6 @@
   gap: 24px;
 }
 
-.username {
-  font-weight: 600;
-}
-
 .link:hover {
   color: var(--color-ink);
 }

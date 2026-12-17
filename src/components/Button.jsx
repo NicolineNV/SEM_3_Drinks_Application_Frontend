@@ -5,6 +5,7 @@ function Button({
   children,
   variant = "primary",
   href,
+  state,
   onClick,
   type = "button",
   disabled = false,
@@ -13,7 +14,7 @@ function Button({
 
   if (href) {
     return (
-      <Link to={href} className={className}>
+      <Link to={href} state={state} className={className}>
         {children}
       </Link>
     );

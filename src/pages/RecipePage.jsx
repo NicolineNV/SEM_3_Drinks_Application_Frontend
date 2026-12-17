@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { getCocktail } from "../api/apiFacade";
 
 import Button from "../components/Button";
+import FavoriteButton from "../components/FavoriteButton";
 import GlassIcon from "../components/GlassIcon";
 import IngredientList from "../components/IngredientList";
 
@@ -94,7 +95,7 @@ function RecipePage() {
             <li key={index}>{step}</li>
           ))}
         </ol>
-        <Button>Save drink</Button>
+        <FavoriteButton cocktailId={cocktail.id} />
       </section>
     </main>
   );

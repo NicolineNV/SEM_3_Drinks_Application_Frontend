@@ -8,7 +8,7 @@ function navClass({ isActive }) {
 }
 
 function Header() {
-  const { user, isLoggedIn, logout } = useAuth();
+  const { isLoggedIn, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -35,7 +35,9 @@ function Header() {
         <div className={styles.account}>
           {isLoggedIn ? (
             <>
-              <span className={styles.username}>{user.username}</span>
+              <NavLink to="/profile" className={navClass}>
+                My drinks
+              </NavLink>
               <Button variant="text" onClick={handleLogout}>
                 Log out
               </Button>

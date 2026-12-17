@@ -95,3 +95,15 @@ export function register(username, email, password) {
     body: JSON.stringify({ username, email, password }),
   });
 }
+
+export function getFavorites() {
+  return fetchJson("/favorites");
+}
+
+export function addFavorite(cocktailId) {
+  return fetchJson(`/favorites/${cocktailId}`, { method: "POST" });
+}
+
+export function removeFavorite(cocktailId) {
+  return fetchJson(`/favorites/${cocktailId}`, { method: "DELETE" });
+}
