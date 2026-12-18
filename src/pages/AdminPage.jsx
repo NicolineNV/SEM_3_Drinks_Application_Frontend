@@ -30,6 +30,7 @@ const EMPTY_FORM = {
 };
 
 const ALCOHOL_FREE_FAMILY = "Alcohol-Free";
+const ALCOHOLIC_MIXERS = ["Sparkling Wine", "Beer", "Red Wine"];
 
 const INGREDIENT_SLOTS = [
   { name: "spiritId", label: "Spirit", optionsKey: "spirits", alcoholic: true },
@@ -56,6 +57,7 @@ function formatMeasures(text) {
     .map((line) => (line.startsWith("-") ? line : `- ${line}`))
     .join("\n");
 }
+
 function AdminPage() {
   const [options, setOptions] = useState(null);
   const [loadError, setLoadError] = useState(null);
@@ -103,7 +105,28 @@ function AdminPage() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setForm((previous) => ({ ...previous, [name]: value }));
+    setForm((previous) => {
+      const next = { ...previous, [name]: value };
+
+      if (name === "cocktailFamilyId" && isAlcoholFreeFamily(value)) {
+        next.spiritId = "";
+        next.liqueurId = "";
+        if (isAlcoholicMixer(next.mixerId)) {
+          next.mixerId = "";
+        }
+      }
+      return next;
+    });
+  }
+
+  function isAlcoholFreeFamily(familyId) {
+    const family = options.families.find((f) => String(f.id) === familyId);
+    return family?.name === ALCOHOL_FREE_FAMILY;
+  }
+
+  function isAlcoholicMixer(mixerId) {
+    const mixer = options.mixers.find((m) => String(m.id) === mixerId);
+    return ALCOHOLIC_MIXERS.includes(mixer?.name);
   }
 
   function validate() {
@@ -115,18 +138,15 @@ function AdminPage() {
     if (!form.instructions.trim())
       newErrors.instructions = "Describe how to make the drink.";
 
-    const family = options.families.find(
-      (f) => String(f.id) === form.cocktailFamilyId,
-    );
-    const alcoholFree = family?.name === ALCOHOL_FREE_FAMILY;
+    const alcoholFree = isAlcoholFreeFamily(form.cocktailFamilyId);
     const ingredientIds = alcoholFree
       ? [form.mixerId, form.syrupId]
       : [form.spiritId, form.liqueurId, form.mixerId, form.syrupId];
 
     if (!ingredientIds.some(Boolean)) {
       newErrors.ingredients = alcoholFree
-        ? "Drink has to have at least one of these: mixer or syrup."
-        : "Drink has to have at least one of these: spirit, liqueur, mixer or syrup.";
+        ? "A drink needs at least one mixer or syrup."
+        : "A drink needs at least one spirit, liqueur, mixer or syrup.";
     }
     return newErrors;
   }
@@ -134,10 +154,7 @@ function AdminPage() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    const family = options.families.find(
-      (f) => String(f.id) === form.cocktailFamilyId,
-    );
-    const alcoholFree = family?.name === ALCOHOL_FREE_FAMILY;
+    const alcoholFree = isAlcoholFreeFamily(form.cocktailFamilyId);
 
     const newErrors = validate();
     setErrors(newErrors);
@@ -162,7 +179,7 @@ function AdminPage() {
     } catch (err) {
       if (err.status === 401 || err.status === 403) {
         setServerError("You need to be logged in as admin to add drinks.");
-      } else if (err.status === 400) {
+      } else if (err.status === 400 || err.status === 409) {
         setServerError(err.message);
       } else {
         setServerError("Something went wrong. Please try again.");
@@ -188,13 +205,18 @@ function AdminPage() {
     );
   }
 
-  const selectedFamily = options.families.find(
-    (family) => String(family.id) === form.cocktailFamilyId,
-  );
-  const isAlcoholFree = selectedFamily?.name === ALCOHOL_FREE_FAMILY;
-  const visibleSlots = isAlcoholFree
+  const showAlcoholFreeFrom = isAlcoholFreeFamily(form.cocktailFamilyId);
+  const visibleSlots = showAlcoholFreeFrom
     ? INGREDIENT_SLOTS.filter((slot) => !slot.alcoholic)
     : INGREDIENT_SLOTS;
+
+  function getSlotOptions(slot) {
+    const all = options[slot.optionsKey];
+    if (showAlcoholFreeFrom && slot.name === "mixerId") {
+      return all.filter((mixer) => !ALCOHOLIC_MIXERS.includes(mixer.name));
+    }
+    return all;
+  }
 
   return (
     <main className={styles.page}>
@@ -227,10 +249,10 @@ function AdminPage() {
         <section className={styles.section}>
           <h2 className="eyebrow">Ingredients</h2>
           <p className={styles.hint}>
-            {isAlcoholFree
-              ? "Alcohol-free drinks can't contain spirit or liqueur. Choose at least either one mixer or syrup." +
+            {showAlcoholFreeFrom
+              ? "Alcohol-free drinks can't contain spirit or liqueur. Choose at least one mixer or syrup. " +
                 "You don't necessarily need to choose one of each. Garnish is optional."
-              : "Choose at least either one spirit, liqueur, mixer or syrup. " +
+              : "Choose at least one spirit, liqueur, mixer or syrup. " +
                 "You don't necessarily need to choose one of each. Garnish is optional."}
           </p>
           {errors.ingredients && (
@@ -247,7 +269,7 @@ function AdminPage() {
                 name={slot.name}
                 label={slot.label}
                 placeholder="None"
-                options={options[slot.optionsKey]}
+                options={getSlotOptions(slot)}
                 value={form[slot.name]}
                 onChange={handleChange}
               />
