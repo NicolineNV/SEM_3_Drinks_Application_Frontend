@@ -8,6 +8,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProfilePage from "./pages/ProfilePage";
+import AdminPage from "./pages/AdminPage";
 
 function App() {
   return (
@@ -20,6 +21,10 @@ function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="profile" element={<ProfilePage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute adminOnly />}>
+          <Route path="admin" element={<AdminPage />} />
         </Route>
 
         <Route path="quiz" element={<QuizPage />} />

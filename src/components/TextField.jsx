@@ -1,14 +1,15 @@
 import styles from "./TextField.module.css";
 
-function TextField({ id, label, error, ...inputProps }) {
+function TextField({ id, label, error, multiline = false, ...inputProps }) {
   const errorId = `${id}-error`;
+  const Element = multiline ? "textarea" : "input";
 
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
-      <input
+      <Element
         id={id}
         className={`${styles.input} ${error ? styles.invalid : ""}`}
         aria-invalid={Boolean(error)}

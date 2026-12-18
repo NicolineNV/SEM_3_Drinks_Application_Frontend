@@ -107,3 +107,26 @@ export function addFavorite(cocktailId) {
 export function removeFavorite(cocktailId) {
   return fetchJson(`/favorites/${cocktailId}`, { method: "DELETE" });
 }
+
+export function getLiqueurs() {
+  return fetchJson("/liqueurs");
+}
+
+export function getMixers() {
+  return fetchJson("/mixers");
+}
+
+export function getSyrups() {
+  return fetchJson("/syrups");
+}
+
+export function getGarnishes() {
+  return fetchJson("/garnishes");
+}
+
+export function createCocktail(cocktail) {
+  return fetchJson("/cocktails", {
+    method: "POST",
+    body: JSON.stringify(cocktail),
+  });
+}

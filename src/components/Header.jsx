@@ -8,7 +8,7 @@ function navClass({ isActive }) {
 }
 
 function Header() {
-  const { isLoggedIn, logout } = useAuth();
+  const { isLoggedIn, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -30,6 +30,11 @@ function Header() {
           <NavLink to="/quiz" className={navClass}>
             Find a drink
           </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className={navClass}>
+              Admin
+            </NavLink>
+          )}
         </nav>
 
         <div className={styles.account}>
