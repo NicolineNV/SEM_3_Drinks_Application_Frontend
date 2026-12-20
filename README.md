@@ -28,7 +28,7 @@ The design aims for a warm, calm "evening" feel — ivory and jewel tones, serif
 ### Run locally
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/NicolineNV/SEM_3_Drinks_Application_Frontend.git
 cd SEM_3_Drinks_Application_Frontend
 npm install
 npm run dev
