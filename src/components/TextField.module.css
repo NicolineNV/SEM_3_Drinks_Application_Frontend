@@ -13,7 +13,7 @@
   font: inherit;
   font-size: 17px;
   padding: 14px 16px;
-  border: 1px solid #d9ccb6;
+  border: 1px solid var(--color-input-border);
   border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-ink);
@@ -25,13 +25,13 @@
 }
 
 .invalid {
-  border: 2px solid #a33a3a;
+  border: 2px solid var(--color-error);
 }
 
 .error {
   margin: 0;
   font-size: 15px;
-  color: #a33a3a;
+  color: var(--color-error);
 }
 
 textarea.input {

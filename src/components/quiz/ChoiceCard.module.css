@@ -24,7 +24,7 @@
 
 .selected {
   border-color: var(--color-gold);
-  box-shadow: 0 0 0 6px #eadfcb;
+  box-shadow: 0 0 0 6px var(--color-selected-ring);
 }
 
 .name {

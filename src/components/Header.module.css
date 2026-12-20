@@ -1,4 +1,5 @@
 .header {
+  position: relative;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -8,10 +9,80 @@
   margin: 0 auto;
   padding: 20px 40px;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.menu {
+  flex: 1;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 32px;
+}
+
+.nav,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    padding: 16px 20px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 20px 28px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .menuOpen {
+    display: flex;
+  }
+
+  .nav,
+  .account {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
 }
 
 .logo {

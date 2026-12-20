@@ -16,7 +16,7 @@ function HomePage() {
         </p>
         <div className={styles.actions}>
           <Button href="/quiz">Start the quiz</Button>
-          <Button href="/library" variant="secondary">
+          <Button href="/quiz" variant="secondary">
             See the library
           </Button>
         </div>
@@ -25,6 +25,7 @@ function HomePage() {
       <div className={styles.glasses}>
         <GlassIcon shape="highball" />
         <GlassIcon shape="martini" color="var(--color-plum)" />
+        <GlassIcon shape="rocks" color="var(--color-blue)" />
         <GlassIcon shape="flute" color="var(--color-green)" size={64} />
       </div>
     </main>

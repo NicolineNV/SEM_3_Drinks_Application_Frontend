@@ -39,7 +39,7 @@
 }
 
 .remove:hover {
-  background: #f7e4e1;
+  background: var(--color-error-bg);
 }
 
 .empty {
@@ -62,5 +62,5 @@
 }
 
 .error {
-  color: #a33a3a;
+  color: var(--color-error);
 }

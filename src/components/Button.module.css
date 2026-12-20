@@ -16,7 +16,7 @@
     var(--color-gold),
     var(--color-gold-light)
   );
-  color: var(--color-ink);
+  color: var(--color-on-gold);
 }
 
 .secondary {

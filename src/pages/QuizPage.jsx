@@ -60,6 +60,10 @@ function QuizPage() {
     };
   }, []);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [stepIndex, result]);
+
   function updateAnswers(changes) {
     setAnswers((previous) => ({ ...previous, ...changes }));
   }

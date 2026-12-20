@@ -35,6 +35,6 @@
 
 .error {
   margin: 16px 0 0;
-  color: #8f2f24;
+  color: var(--color-error);
   font-weight: 500;
 }

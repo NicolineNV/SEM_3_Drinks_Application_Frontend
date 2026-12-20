@@ -1,5 +1,5 @@
 :root {
-  /* Colors - from mockups */
+  /* Colors - light mode */
   --color-bg: #f2ebdf;
   --color-surface: #faf6ef;
   --color-card: #ffffff;
@@ -11,6 +11,14 @@
   --color-gold-light: #dba957;
   --color-plum: #8e3b4a;
   --color-green: #3f6e4e;
+  --color-input-border: #d9ccb6;
+  --color-error: #a33a3a;
+  --color-error-bg: #f7e4e1;
+  --color-error-text: #7e2a23;
+  --color-selected-ring: #eadfcb;
+  --color-on-gold: #2a2118;
+  --color-blue: #4f6a8c;
+  color-scheme: light;
 
   /* Fonts */
   --font-serif: "Fraunces", Georgia, serif;
@@ -20,6 +28,27 @@
   /* Dimensions */
   --page-width: 1360px;
   --radius-pill: 999px;
+}
+
+/* Colors - dark mode */
+[data-theme="dark"] {
+  --color-bg: #1c1814;
+  --color-surface: #24201b;
+  --color-card: #2c2620;
+  --color-border: #3e362d;
+  --color-ink: #f2ebdf;
+  --color-muted: #c2b5a3;
+  --color-label: #dcae66;
+  --color-plum: #d7909d;
+  --color-green: #8dc39c;
+  --color-input-border: #5a4f42;
+  --color-error: #f08b80;
+  --color-error-bg: #3d2421;
+  --color-error-text: #f6c4bd;
+  --color-selected-ring: #4a3c28;
+  --color-on-gold: #2a2118;
+  --color-blue: #9db3d1;
+  color-scheme: dark;
 }
 
 *,

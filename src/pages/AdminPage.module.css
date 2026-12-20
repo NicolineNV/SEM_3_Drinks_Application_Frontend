@@ -44,15 +44,15 @@
 
 .error {
   margin: 0;
-  color: #a33a3a;
+  color: var(--color-error);
 }
 
 .serverError {
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
-  background: #f7e4e1;
-  color: #7e2a23;
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
 }
 
 .actions {
