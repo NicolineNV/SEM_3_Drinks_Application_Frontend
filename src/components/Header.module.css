@@ -83,6 +83,16 @@
     align-items: flex-start;
     gap: 20px;
   }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .actions a {
+    padding: 10px 18px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
 }
 
 .logo {
