@@ -44,6 +44,9 @@ function Header() {
             <NavLink to="/quiz" className={navClass}>
               Find a drink
             </NavLink>
+            <NavLink to="/library" className={navClass}>
+              Library
+            </NavLink>
             {isAdmin && (
               <NavLink to="/admin" className={navClass}>
                 Admin

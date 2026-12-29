@@ -16,7 +16,7 @@ function HomePage() {
         </p>
         <div className={styles.actions}>
           <Button href="/quiz">Start the quiz</Button>
-          <Button href="/quiz" variant="secondary">
+          <Button href="/library" variant="secondary">
             See the library
           </Button>
         </div>

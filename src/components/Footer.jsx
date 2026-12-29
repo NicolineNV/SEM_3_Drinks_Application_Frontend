@@ -15,6 +15,7 @@ function Footer() {
         <nav aria-label="Footer" className={styles.links}>
           <Link to="/">Home</Link>
           <Link to="/quiz">Find a drink</Link>
+          <Link to="/library">Library</Link>
           <a href="https://nvisby.com">About the developer</a>
         </nav>
 

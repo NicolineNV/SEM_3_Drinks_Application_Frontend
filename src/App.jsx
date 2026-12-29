@@ -9,6 +9,7 @@ import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProfilePage from "./pages/ProfilePage";
 import AdminPage from "./pages/AdminPage";
+import LibraryPage from "./pages/LibraryPage";
 
 function App() {
   return (
@@ -29,6 +30,8 @@ function App() {
 
         <Route path="quiz" element={<QuizPage />} />
         <Route path="drinks/:id" element={<RecipePage />} />
+
+        <Route path="library" element={<LibraryPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

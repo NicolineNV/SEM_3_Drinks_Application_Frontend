@@ -130,3 +130,7 @@ export function createCocktail(cocktail) {
     body: JSON.stringify(cocktail),
   });
 }
+
+export function getCocktails() {
+  return fetchJson("/cocktails");
+}
