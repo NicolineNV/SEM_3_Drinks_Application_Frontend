@@ -4,6 +4,7 @@ import { getCocktail } from "../api/apiFacade";
 
 import Button from "../components/Button";
 import FavoriteButton from "../components/FavoriteButton";
+import ShareButton from "../components/ShareButton";
 import GlassIcon from "../components/GlassIcon";
 import IngredientList from "../components/IngredientList";
 
@@ -17,10 +18,13 @@ import styles from "./RecipePage.module.css";
 
 function RecipePage() {
   const { id } = useParams();
+  const isValidId = /^\d+$/.test(id);
   const [cocktail, setCocktail] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!isValidId) return;
+
     let ignore = false;
 
     async function loadCocktail() {
@@ -33,7 +37,7 @@ function RecipePage() {
       } catch (err) {
         if (!ignore) {
           setError(
-            err.status === 404
+            err.status === 404 || err.status === 400
               ? "We couldn't find that drink."
               : "Something went wrong.",
           );
@@ -46,7 +50,16 @@ function RecipePage() {
     return () => {
       ignore = true;
     };
-  }, [id]);
+  }, [id, isValidId]);
+
+  if (!isValidId) {
+    return (
+      <main className={styles.message}>
+        <p>We couldn't find that drink.</p>
+        <Button href="/library">Browse the library</Button>
+      </main>
+    );
+  }
 
   if (error) {
     return (
@@ -95,7 +108,10 @@ function RecipePage() {
             <li key={index}>{step}</li>
           ))}
         </ol>
-        <FavoriteButton cocktailId={cocktail.id} />
+        <div className={styles.actions}>
+          <FavoriteButton cocktailId={cocktail.id} />
+          <ShareButton title={cocktail.name} path={`/drinks/${cocktail.id}`} />
+        </div>
       </section>
     </main>
   );

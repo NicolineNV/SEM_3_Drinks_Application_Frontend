@@ -63,6 +63,13 @@
   font-size: 20px;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .steps li::marker {
   color: var(--color-gold);
   font-weight: 600;

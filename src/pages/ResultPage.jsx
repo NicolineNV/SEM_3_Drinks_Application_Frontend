@@ -1,6 +1,8 @@
 import Button from "../components/Button";
+import ShareButton from "../components/ShareButton";
 import GlassIcon from "../components/GlassIcon";
 import Tag from "../components/Tag";
+
 import { getIngredients, glassForFamily } from "../utils/cocktail";
 import styles from "./ResultPage.module.css";
 
@@ -32,6 +34,10 @@ function ResultPage({ cocktail, onRestart }) {
             <Button variant="secondary" onClick={onRestart}>
               Try again
             </Button>
+            <ShareButton
+              title={cocktail.name}
+              path={`/drinks/${cocktail.id}`}
+            />
           </div>
         </div>
       </article>
